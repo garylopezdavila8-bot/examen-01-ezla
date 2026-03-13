@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html>
+<body>
+    <h1>Eliminar Paciente</h1>
+    <p id="m">Cargando...</p>
+    <button id="b">Confirmar</button>
+    <script>
+        const id = new URLSearchParams(window.location.search).get('id');
+        fetch(`http://localhost:3000/pacientes/${id}`).then(r => r.json()).then(p => document.getElementById('m').innerText = `¿Eliminar a ${p.nombre}?`);
+        document.getElementById('b').onclick = () => fetch(`http://localhost:3000/pacientes/${id}`, {method:'DELETE'}).then(() => location.href='index.html');
+    </script>
+</body>
+</html>

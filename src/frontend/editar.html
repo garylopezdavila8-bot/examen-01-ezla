@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<body>
+    <h1>Editar Paciente</h1>
+    <form id="f">
+        <input type="text" id="n"><input type="number" id="e"><input type="text" id="g"><input type="text" id="t">
+        <button type="submit">Actualizar</button>
+    </form>
+    <script>
+        const id = new URLSearchParams(window.location.search).get('id');
+        fetch(`http://localhost:3000/pacientes/${id}`).then(r => r.json()).then(p => {
+            document.getElementById('n').value = p.nombre; document.getElementById('e').value = p.edad;
+            document.getElementById('g').value = p.genero; document.getElementById('t').value = p.telefono;
+        });
+        document.getElementById('f').onsubmit = e => {
+            e.preventDefault();
+            const data = { nombre: document.getElementById('n').value, edad: parseInt(document.getElementById('e').value), 
+                           genero: document.getElementById('g').value, telefono: document.getElementById('t').value };
+            fetch(`http://localhost:3000/pacientes/${id}`, { method: 'PUT', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(data) })
+            .then(() => location.href = 'index.html');
+        };
+    </script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head><title>Lista Pacientes</title></head>
+<body>
+    <h1>Pacientes</h1>
+    <button onclick="location.href='crear.html'">Agregar</button>
+    <table border="1" id="tabla">
+        <thead><tr><th>ID</th><th>Nombre</th><th>Edad</th><th>Género</th><th>Teléfono</th><th>Acciones</th></tr></thead>
+        <tbody></tbody>
+    </table>
+    <script>
+        const API = 'http://localhost:3000/pacientes';
+        fetch(API).then(res => res.json()).then(data => {
+            const tbody = document.querySelector('#tabla tbody');
+            data.forEach(p => {
+                tbody.innerHTML += `<tr><td>${p.id}</td><td>${p.nombre}</td><td>${p.edad}</td><td>${p.genero}</td><td>${p.telefono}</td>
+                    <td><button onclick="location.href='editar.html?id=${p.id}'">Editar</button>
+                    <button onclick="location.href='eliminar.html?id=${p.id}'">Eliminar</button></td></tr>`;
+            });
+        });
+    </script>
+</body>
+</html>

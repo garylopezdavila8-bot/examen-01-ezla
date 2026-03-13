@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<body>
+    <h1>Nuevo Paciente</h1>
+    <form id="f">
+        <input type="text" id="n" placeholder="Nombre" required><br>
+        <input type="number" id="e" placeholder="Edad" required><br>
+        <input type="text" id="g" placeholder="Género" required><br>
+        <input type="text" id="t" placeholder="Teléfono" required><br>
+        <button type="submit">Guardar</button>
+    </form>
+    <script>
+        document.getElementById('f').onsubmit = e => {
+            e.preventDefault();
+            const data = { nombre: document.getElementById('n').value, edad: parseInt(document.getElementById('e').value), 
+                           genero: document.getElementById('g').value, telefono: document.getElementById('t').value };
+            fetch('http://localhost:3000/pacientes', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(data) })
+            .then(() => location.href = 'index.html');
+        };
+    </script>
+</body>
+</html>
